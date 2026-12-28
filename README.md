@@ -65,7 +65,7 @@ npx wrangler pages dev .
    automatically, and every push to the production branch redeploys.
 5. If the final domain is not `savemyvideo-oh6.pages.dev`, update the placeholder
    base URL in the HTML files, `sitemap.xml` and `robots.txt`, then push.
-6. Replace the placeholder contact email (`your-email@example.com` in
+6. Replace the placeholder contact email (`arkamkhan172@gmail.com` in
    `contact.html`) with a real inbox.
 
 ## AdSense setup (after the site is live)

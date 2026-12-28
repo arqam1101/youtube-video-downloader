@@ -47,7 +47,7 @@ function initContactForm() {
     const message = form.elements.message.value.trim();
     const body = `${message}\n\n— ${name} (${email})`;
     // TODO(owner): replace the placeholder address in contact.html with your real inbox.
-    const to = form.dataset.mailto || 'your-email@example.com';
+    const to = form.dataset.mailto || 'arkamkhan172@gmail.com';
     window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     const status = document.getElementById('contact-status');
     if (status) status.textContent = 'Your email app should open with the message ready to send.';

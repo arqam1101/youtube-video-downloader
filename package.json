@@ -1,0 +1,14 @@
+{
+  "description": "SaveMyVideo \u2014 download YouTube videos you own or have permission for, using official methods only.",
+  "engines": {
+    "node": ">=18"
+  },
+  "name": "savemyvideo",
+  "private": true,
+  "scripts": {
+    "serve": "python3 -m http.server 8080",
+    "test": "node --test \"tests/*.test.js\""
+  },
+  "type": "module",
+  "version": "1.0.0"
+}

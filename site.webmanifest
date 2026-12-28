@@ -1,0 +1,12 @@
+{
+  "name": "SaveMyVideo",
+  "short_name": "SaveMyVideo",
+  "description": "Download YouTube videos you own or have permission for, using official methods only.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1226",
+  "theme_color": "#0b1226",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

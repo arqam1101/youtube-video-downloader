@@ -1,0 +1,6 @@
+# Base URL: https://savemyvideo.pages.dev (placeholder - update if domain changes)
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://savemyvideo.pages.dev/sitemap.xml

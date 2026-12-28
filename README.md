@@ -3,7 +3,7 @@
 Download YouTube videos **you own or have permission for** — using official
 YouTube methods only.
 
-> **Placeholder base URL:** `https://savemyvideo.pages.dev` is used in
+> **Placeholder base URL:** `https://savemyvideo-oh6.pages.dev` is used in
 > canonical/OG tags, `sitemap.xml` and `robots.txt`. If the deployed domain
 > differs, find-and-replace it (each file notes it in one obvious place).
 
@@ -63,7 +63,7 @@ npx wrangler pages dev .
    - **Build output directory:** `/` (repository root)
 4. Deploy. You get a free `https://<project>.pages.dev` domain with HTTPS
    automatically, and every push to the production branch redeploys.
-5. If the final domain is not `savemyvideo.pages.dev`, update the placeholder
+5. If the final domain is not `savemyvideo-oh6.pages.dev`, update the placeholder
    base URL in the HTML files, `sitemap.xml` and `robots.txt`, then push.
 6. Replace the placeholder contact email (`your-email@example.com` in
    `contact.html`) with a real inbox.

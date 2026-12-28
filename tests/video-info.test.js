@@ -21,7 +21,7 @@ test('server-side ID validation', () => {
 });
 
 test('missing parameters -> 400 JSON error (no network)', async () => {
-  const res = await onRequestGet(ctx('https://savemyvideo.pages.dev/api/video-info'));
+  const res = await onRequestGet(ctx('https://savemyvideo-oh6.pages.dev/api/video-info'));
   assert.equal(res.status, 400);
   const body = await res.json();
   assert.equal(body.ok, false);

@@ -2,8 +2,8 @@
 // Official methods only: metadata via /api/video-info (YouTube oEmbed),
 // preview via the official youtube-nocookie embed + IFrame API.
 // No stream extraction, no fake download buttons.
-import { parseYouTubeUrl, formatDuration } from './youtube-url.js';
-import { thumbnailUrls, studioEditUrl, generateCreatorPack } from './creator-tools.js';
+import { parseYouTubeUrl, formatDuration } from './youtube-url.js?v=2';
+import { thumbnailUrls, studioEditUrl, generateCreatorPack } from './creator-tools.js?v=2';
 
 /* ---------- Theme ---------- */
 const root = document.documentElement;

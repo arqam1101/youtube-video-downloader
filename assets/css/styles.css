@@ -155,3 +155,25 @@ details.faq p{color:var(--muted);margin:.6rem 0 0}
   *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
   html{scroll-behavior:auto}
 }
+
+/* Creator tools: thumbnail download + generator */
+.thumb-download{margin-top:1.2rem;border:1px solid var(--border);border-radius:var(--radius-s);padding:1rem;background:var(--surface)}
+.thumb-download h3{margin:.1rem 0 .7rem;font-size:1.05rem}
+.thumb-btns{display:flex;gap:.55rem;flex-wrap:wrap}
+.btn-small{padding:.55rem .95rem;font-size:.92rem}
+.gen-card{margin-top:0}
+.gen-grid{display:grid;gap:1rem}
+@media(min-width:760px){.gen-grid{grid-template-columns:2fr 1fr 1fr}}
+.gen-grid label{font-weight:700;display:block;margin-bottom:.5rem}
+.gen-grid input,.gen-grid select{width:100%;padding:.9rem 1rem;border:2px solid var(--border);
+  border-radius:var(--radius-s);background:var(--surface-2);color:var(--text);font:inherit;min-width:0}
+.gen-grid input:focus,.gen-grid select:focus{border-color:var(--accent);outline:none}
+.gen-output{display:none;margin-top:1.4rem;border-top:1px solid var(--border);padding-top:1.2rem}
+.gen-output.show{display:block;animation:rise .4s ease}
+.gen-block{margin-bottom:1.2rem}
+.gen-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.gen-head h3{margin:.2rem 0 .6rem;font-size:1.05rem}
+.gen-titles{margin:.2rem 0;padding-left:1.4rem;display:grid;gap:.45rem;color:var(--muted)}
+.gen-titles li::marker{color:var(--accent);font-weight:700}
+.gen-output textarea{width:100%;padding:.9rem 1rem;border:2px solid var(--border);border-radius:var(--radius-s);
+  background:var(--surface-2);color:var(--text);font:inherit;resize:vertical}

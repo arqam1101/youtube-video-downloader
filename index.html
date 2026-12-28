@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SaveMyVideo — Download Your Own YouTube Videos the Official Way</title>
-<meta name="description" content="Paste a YouTube link to preview the video and get official download options for videos you own or have permission for: YouTube Studio download, Premium offline, and Creative Commons guidance.">
+<meta name="description" content="Paste a YouTube link to preview the video, download its thumbnail, and get official download options for videos you own or have permission for. Plus a free title, tag and description template generator for creators.">
 <link rel="canonical" href="https://savemyvideo-oh6.pages.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SaveMyVideo">
@@ -28,6 +28,7 @@
 <a class="logo" href="/" aria-label="SaveMyVideo home"><svg width="38" height="38" viewBox="0 0 48 48" role="img" aria-label="SaveMyVideo logo"><defs><linearGradient id="lgh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e62117"/><stop offset="1" stop-color="#f5b301"/></linearGradient></defs><rect x="2" y="6" width="44" height="36" rx="10" fill="url(#lgh)"/><path d="M19 15.5v11l9.5-5.5z" fill="#fff"/><path d="M33 30v5.2m0 0-2.6-2.6M33 35.2l2.6-2.6" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span>Save<em>My</em>Video</span></a>
 <nav class="main-nav" aria-label="Main navigation">
 <a href="/" aria-current="page">Home</a>
+<a href="/#creator-tools">Creator Tools</a>
 <a href="/about.html">About</a>
 <a href="/contact.html">Contact</a>
 <a href="/privacy.html">Privacy</a>
@@ -39,7 +40,7 @@
 <span class="eyebrow">Official methods only</span>
 <h1>Download YouTube videos <span class="grad">you own</span> — the right way</h1>
 <p class="lead">Paste a YouTube link to preview the video, confirm it is yours (or that you have permission), and get the official YouTube download options. No ripping, no fake buttons, no risk to your channel.</p>
-<div class="trust-row"><span>✓ Your own uploads via YouTube Studio</span><span>✓ Offline viewing with Premium</span><span>✓ Copyright-safe guidance</span></div>
+<div class="trust-row"><span>✓ Your own uploads via YouTube Studio</span><span>✓ Thumbnail download</span><span>✓ Free title &amp; tag generator</span><span>✓ Copyright-safe guidance</span></div>
 </div></section>
 
 <div class="wrap">
@@ -71,6 +72,12 @@
 <li>Video ID: <strong id="result-id"></strong></li>
 <li><a id="result-watch" href="#" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a></li>
 </ul>
+<div class="thumb-download" id="thumb-download">
+<h3>Download thumbnail</h3>
+<div class="thumb-btns" id="thumb-btns" role="group" aria-label="Thumbnail download sizes"></div>
+<p class="hint" id="thumb-status" aria-live="polite"></p>
+<p class="hint">Use thumbnails only for videos you own or have rights to, or for fair-use commentary. HD (1280×720) may not exist for every video — try HQ if HD fails.</p>
+</div>
 <label class="attest" for="attest">
 <input type="checkbox" id="attest">
 <span><strong>I own this video or have permission</strong> from the rights holder to download it. I understand SaveMyVideo only shows official YouTube options.</span>
@@ -88,7 +95,8 @@
 <li>Click the <strong>⋮ (three-dot) menu</strong> next to the video and choose <strong>Download</strong>.</li>
 <li>YouTube prepares an MP4 file of your upload for you to save.</li>
 </ol>
-<p><a class="btn secondary" href="https://studio.youtube.com" target="_blank" rel="noopener noreferrer">Open YouTube Studio ↗</a></p>
+<p><a class="btn" id="studio-video-link" href="https://studio.youtube.com" target="_blank" rel="noopener noreferrer">Open this video in YouTube Studio ↗</a></p>
+<p class="hint">That opens this exact video in Studio (sign in with the owning channel). The <strong>Download</strong> option is in the video's <strong>⋮ (options) menu</strong> there, or in the Content list as described above.</p>
 </div>
 <div class="option-card">
 <h3>2. Watch offline — YouTube Premium / app download</h3>
@@ -115,6 +123,55 @@
 <article class="card"><div class="icon">1</div><h3>Paste the link</h3><p>Copy the URL of a video you own or have permission for and paste it above. We validate the link and fetch its public title, channel and thumbnail from YouTube.</p></article>
 <article class="card"><div class="icon">2</div><h3>Confirm it is yours</h3><p>Preview the video in the official YouTube player, check the title and channel, and tick the box confirming you own it or have permission.</p></article>
 <article class="card"><div class="icon">3</div><h3>Use the official option</h3><p>Follow the step-by-step route that fits: Studio download for your uploads, Premium for offline viewing, or the licence terms for Creative Commons content.</p></article>
+</div>
+</div></section>
+
+<section class="block" id="creator-tools" style="padding-top:0"><div class="wrap">
+<h2>Title, tag &amp; description generator</h2>
+<p class="sub">Free creator helper: enter your topic and get title ideas, tags and a ready description template. This is a simple template generator that runs in your browser — no AI, no sign-up, nothing is sent anywhere.</p>
+<div class="tool-card gen-card">
+<form id="generator-form" novalidate>
+<div class="gen-grid">
+<div>
+<label for="gen-topic">Topic / keywords</label>
+<input type="text" id="gen-topic" name="gen-topic" autocomplete="off" placeholder="e.g. gold in e-waste, पैसे बचाना" required>
+</div>
+<div>
+<label for="gen-language">Language</label>
+<select id="gen-language" name="gen-language">
+<option value="en">English</option>
+<option value="hi">Hindi (हिन्दी)</option>
+</select>
+</div>
+<div>
+<label for="gen-type">Content type</label>
+<select id="gen-type" name="gen-type">
+<option value="facts-shorts">Facts Shorts</option>
+<option value="documentary">Documentary</option>
+<option value="money-story">Money Story</option>
+<option value="how-to">How-to</option>
+<option value="review">Review</option>
+</select>
+</div>
+</div>
+<p style="margin:1rem 0 0"><button class="btn" type="submit">Generate</button></p>
+<div class="error-box" id="gen-error" role="alert" aria-live="assertive"></div>
+</form>
+<div class="gen-output" id="gen-output" aria-live="polite">
+<div class="gen-block">
+<div class="gen-head"><h3>Title ideas</h3><button class="btn secondary btn-small" type="button" data-copy="gen-titles">Copy titles</button></div>
+<ol class="gen-titles" id="gen-titles"></ol>
+</div>
+<div class="gen-block">
+<div class="gen-head"><h3>Tags</h3><button class="btn secondary btn-small" type="button" data-copy="gen-tags">Copy tags</button></div>
+<textarea id="gen-tags" rows="3" readonly aria-label="Generated tags"></textarea>
+</div>
+<div class="gen-block">
+<div class="gen-head"><h3>Description template</h3><button class="btn secondary btn-small" type="button" data-copy="gen-description">Copy description</button></div>
+<textarea id="gen-description" rows="12" readonly aria-label="Generated description template"></textarea>
+</div>
+<p class="hint" id="gen-copy-status" aria-live="polite"></p>
+</div>
 </div>
 </div></section>
 
@@ -157,7 +214,7 @@
 <p>Download YouTube videos you own or have permission for — using official YouTube methods only. No ripping, no fake buttons, no tricks.</p>
 </div>
 <nav aria-label="Site pages"><h3>Site</h3><ul>
-<li><a href="/">Home</a></li><li><a href="/about.html">About Us</a></li><li><a href="/contact.html">Contact Us</a></li>
+<li><a href="/">Home</a></li><li><a href="/#creator-tools">Creator Tools</a></li><li><a href="/about.html">About Us</a></li><li><a href="/contact.html">Contact Us</a></li>
 </ul></nav>
 <nav aria-label="Legal pages"><h3>Legal</h3><ul>
 <li><a href="/privacy.html">Privacy Policy</a></li>

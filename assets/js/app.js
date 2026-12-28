@@ -3,6 +3,7 @@
 // preview via the official youtube-nocookie embed + IFrame API.
 // No stream extraction, no fake download buttons.
 import { parseYouTubeUrl, formatDuration } from './youtube-url.js';
+import { thumbnailUrls, studioEditUrl, generateCreatorPack } from './creator-tools.js';
 
 /* ---------- Theme ---------- */
 const root = document.documentElement;
@@ -133,6 +134,53 @@ function initTool() {
     if (attest.checked) options.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   });
 
+  const thumbBtns = document.getElementById('thumb-btns');
+  const thumbStatus = document.getElementById('thumb-status');
+
+  async function downloadThumbnail(thumb, btn) {
+    btn.disabled = true;
+    if (thumbStatus) thumbStatus.textContent = `Downloading ${thumb.label} thumbnail…`;
+    try {
+      const res = await fetch(thumb.url);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const blob = await res.blob();
+      if (!blob.type.startsWith('image/') || blob.size < 1000) throw new Error('Not an image');
+      const objectUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = objectUrl;
+      a.download = thumb.filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(objectUrl), 4000);
+      if (thumbStatus) thumbStatus.textContent = `Saved ${thumb.filename}.`;
+    } catch {
+      // CORS/network/size failure (e.g. HD does not exist): open the image
+      // so the user can save it manually instead of a dead button.
+      window.open(thumb.url, '_blank', 'noopener,noreferrer');
+      if (thumbStatus) {
+        thumbStatus.textContent = 'Direct download was blocked or that size does not exist, so the image opened in a new tab — long-press or right-click it to save. Try HQ if HD failed.';
+      }
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  function renderThumbnailButtons(videoId) {
+    if (!thumbBtns) return;
+    thumbBtns.innerHTML = '';
+    if (thumbStatus) thumbStatus.textContent = '';
+    for (const thumb of thumbnailUrls(videoId)) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn secondary btn-small';
+      btn.textContent = `⬇ ${thumb.label}`;
+      btn.setAttribute('aria-label', `Download thumbnail ${thumb.label}${thumb.note ? ` (${thumb.note})` : ''}`);
+      btn.addEventListener('click', () => downloadThumbnail(thumb, btn));
+      thumbBtns.appendChild(btn);
+    }
+  }
+
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     clearError();
@@ -167,6 +215,9 @@ function initTool() {
       document.getElementById('result-id').textContent = info.videoId;
       const watchLink = document.getElementById('result-watch');
       watchLink.href = info.watchUrl;
+      const studioLink = document.getElementById('studio-video-link');
+      if (studioLink) studioLink.href = studioEditUrl(info.videoId);
+      renderThumbnailButtons(info.videoId);
       const thumb = document.getElementById('result-thumb');
       thumb.src = info.thumbnail;
       thumb.alt = `Thumbnail for ${info.title || 'this video'}`;
@@ -215,7 +266,85 @@ function initTool() {
   });
 }
 
+/* ---------- Title / tag / description template generator ---------- */
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  const ok = document.execCommand('copy');
+  ta.remove();
+  if (!ok) throw new Error('Copy failed');
+}
+
+function initGenerator() {
+  const form = document.getElementById('generator-form');
+  if (!form) return;
+  const output = document.getElementById('gen-output');
+  const errorBox = document.getElementById('gen-error');
+  const copyStatus = document.getElementById('gen-copy-status');
+  let currentTitles = [];
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const pack = generateCreatorPack({
+      topic: document.getElementById('gen-topic').value,
+      language: document.getElementById('gen-language').value,
+      type: document.getElementById('gen-type').value,
+    });
+    if (!pack.ok) {
+      errorBox.textContent = pack.message;
+      errorBox.classList.add('show');
+      output.classList.remove('show');
+      document.getElementById('gen-topic').focus();
+      return;
+    }
+    errorBox.textContent = '';
+    errorBox.classList.remove('show');
+    currentTitles = pack.titles;
+    const list = document.getElementById('gen-titles');
+    list.innerHTML = '';
+    for (const title of pack.titles) {
+      const li = document.createElement('li');
+      li.textContent = title;
+      list.appendChild(li);
+    }
+    document.getElementById('gen-tags').value = pack.tags.join(', ');
+    document.getElementById('gen-description').value = pack.description;
+    if (copyStatus) copyStatus.textContent = '';
+    output.classList.add('show');
+    output.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  output.querySelectorAll('[data-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const targetId = btn.dataset.copy;
+      const text = targetId === 'gen-titles'
+        ? currentTitles.join('\n')
+        : document.getElementById(targetId).value;
+      const original = btn.textContent;
+      try {
+        await copyText(text);
+        btn.textContent = 'Copied ✓';
+        if (copyStatus) copyStatus.textContent = 'Copied to clipboard.';
+      } catch {
+        btn.textContent = 'Copy failed';
+        if (copyStatus) copyStatus.textContent = 'Copy failed — select the text and copy it manually.';
+      }
+      setTimeout(() => { btn.textContent = original; }, 2000);
+    });
+  });
+}
+
 initTheme();
 initYear();
 initContactForm();
 initTool();
+initGenerator();
